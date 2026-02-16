@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Incomes{% endblock %}
+{% block content %}
+<h1 class="mb-4">Incomes</h1>
+<form method="POST" class="row g-3 mb-4">
+  <div class="col-md-8">
+    <input type="text" name="source" class="form-control" placeholder="Source" required>
+  </div>
+  <div class="col-md-2">
+    <input type="number" step="0.01" name="amount" class="form-control" placeholder="Amount" required>
+  </div>
+  <div class="col-md-2 d-grid">
+    <button class="btn btn-primary">Add</button>
+  </div>
+</form>
+
+<table class="table table-striped table-bordered">
+  <thead class="table-dark"><tr><th>Source</th><th>Amount</th></tr></thead>
+  <tbody>
+    {% for i in incomes %}
+      <tr><td>{{ i.source }}</td><td>${{ '%.2f'|format(i.amount) }}</td></tr>
+    {% else %}
+      <tr><td colspan="2" class="text-center text-muted">No incomes yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
